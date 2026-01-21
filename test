@@ -1,0 +1,33 @@
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Въведете брой ученици: ");
+        int studentsCount = int.Parse(Console.ReadLine()); //Деклариране на масива 
+        int[][] grades = new int[studentsCount][]; // Назъбен масив grades е основният масив
+
+        for (int i = 0; i < studentsCount; i++)   //Въвеждане на оценка за всеки ученик, цикъла обхожда всеки ученик
+        {
+            Console.Write($"Въведете брой оценки за ученик {i + 1}: ");
+            int gradesCount = int.Parse(Console.ReadLine());
+            grades[i] = new int[gradesCount]; // Създаваме вътрешен масив за оценките на ученика
+            Console.Write("Въведете оценки: ");
+            string[] inputGrades = Console.ReadLine().Split(); // Чете се ред с оценки, разделя се по интервали (.Split())
+
+            for (int j = 0; j < gradesCount; j++) //Цикълът for превръща всяка оценка в число и я записва във вътрешния масив grades[i][j].
+            {
+                grades[i][j] = int.Parse(inputGrades[j]);
+            }
+        }
+        for (int i = 0; i < studentsCount; i++) // Цикъла минава през всеки ученик
+        {
+            double sum = 0; // променлива за съхранение на сумата
+            foreach (int grade in grades[i])  // Обхожда всяка оценка на ученика и я прибавя към sum.
+            {
+                sum += grade;
+            }
+            double average = sum / grades[i].Length;  // Общата сума се дели на броя на оценките.
+            Console.WriteLine($"Среден успех на ученик {i + 1}: {average:F2}");  //Отпечатване на резултата с два знака след десетичната запетая ({average:F2}).
+        }
+    }
+}
